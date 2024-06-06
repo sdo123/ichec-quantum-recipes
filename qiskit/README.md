@@ -2,8 +2,6 @@
 
 There are several examples listed here, to create their environments and run them you will need a python interpreter, there are several ways to install on linux/mac/windows, click [here](https://www.python.org/downloads/) for some information.
 
-There are (hopefully) several examples listed here, each have their own requirements.txt file for you to setup the relevant environment for each.
-
 ## Why use an environment
 
 Virtual environments help isolate dependencies, and ensure that, for a particular piece of software, the correct packages (and their versions) are being used.
@@ -25,9 +23,18 @@ Now you will be in the environment to run that example. It will also be saved un
 $ source my_venv/bin/activate
 ```
 
-Which will save reinstalling the packages. The environments are not saved in the repo as they take up excessive space.
+Which will save reinstalling the packages. The environments are not saved in the git repository as they can take up excessive space.
 
 NOTE: we are using python virtual environments here for simplicity, but there are other tools you may be more familiar with i.e., conda
+
+## Examples
+
+There are (hopefully) several examples listed here, each have their own requirements.txt file for you to setup the relevant environment for each. Please go through the examples in the following order:
+
+1. [Starter](/qiskit/starter_example)
+2. [Profiling](/qiskit/profiling_example)
+3. [More Qubits](/qiskit/parser_example)
+4. [High Performance](/qiskit/HPC_example)
 
 ## Extra
 

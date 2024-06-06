@@ -1,3 +1,5 @@
+# Profiling example
+
 ## What is cProfile
 
 Profilers are tools which provide breakdowns of how often and for how long sections of the code they are investigating is run.
@@ -10,7 +12,7 @@ It can output this data as a string but also be dumped into a html output, in or
 
 There are many tools to visualise the ouput from cProfile. A simple one is called Snakeviz, included here in requirements.txt, which opens an interactive breakdown of the timings in a browser.
 
-To use:
+To use, once the `profiling.py` has been run:
 
 ```sh
 $ snakeviz -s profile.prof 
@@ -19,3 +21,7 @@ $ snakeviz -s profile.prof
 Where `profile.prof` can be replaced by whatever cProfile output you have.
 
 For a full breakdown on how to use the tool: [SnakeViz](https://jiffyclub.github.io/snakeviz/)
+
+
+
+Please next look at [parsing](/qiskit/parser_example/)

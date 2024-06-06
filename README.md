@@ -1,10 +1,10 @@
 # ICHEC quantum computing recipes
 
 ## What is this repo for
-Contains a collection of recipes for different quantum computation recipes developed at ICHEC.
+Contains a collection of different quantum computation recipes developed at ICHEC.
 
 ## "Hello world"
-To begin with, please see [starter_example](/qiskit/starter_example)
+To begin with, please see the [qiskit](/qiskit) section.
 
 ## Contact Details
 
