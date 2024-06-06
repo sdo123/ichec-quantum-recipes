@@ -1,0 +1,6 @@
+# For running qiskit
+qiskit
+qiskit-aer
+
+# For visualising profile outputs
+snakeviz 

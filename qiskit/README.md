@@ -1,15 +1,15 @@
 # Getting started
 
-There are several examples listed here, to create their environments and run them you will need a python interpreter, there are several ways to install on linux/mac/windows, click [here](https://www.python.org/downloads/) for some information.
+There are several examples listed here, to both create the environment for and run them you will need a python interpreter. There are several ways to install python on linux/mac/windows, click [here](https://www.python.org/downloads/) for some information.
 
 ## Why use an environment
 
-Virtual environments help isolate dependencies, and ensure that, for a particular piece of software, the correct packages (and their versions) are being used.
+Virtual environments help isolate dependencies and ensure that, for a particular piece of software, the correct packages (and their versions) are being used.
 
 
 ## Setting up your virtual environment
 
-Once you are in the directory for the example you wish to run, execute the following lines of code:
+Once you have a python interpreter you can create the environment for these examples here by executing the following commands:
 
 ```sh
 $ python3 -m venv my_venv
@@ -17,24 +17,24 @@ $ source my_venv/bin/activate
 $ pip install -r requirements.txt --no-cache-dir
 ```
 
-Now you will be in the environment to run that example. It will also be saved under `my_venv` so if you switch to another example you can come back and simply enter:
+Now you will be in the environment to run the examples. It will also be saved under `my_venv` so if you have done this and come back at another point you can simply enter:
 
 ```sh
 $ source my_venv/bin/activate
 ```
 
-Which will save reinstalling the packages. The environments are not saved in the git repository as they can take up excessive space.
+Which will save reinstalling the packages. The environment is not saved in the git repository as they can take up excessive space.
 
-NOTE: we are using python virtual environments here for simplicity, but there are other tools you may be more familiar with i.e., conda
+NOTE: we are using the venv module for our virtual environment here for simplicity, but there are other tools you may be more familiar with i.e., conda
 
 ## Examples
 
-There are (hopefully) several examples listed here, each have their own requirements.txt file for you to setup the relevant environment for each. Please go through the examples in the following order:
+There are several examples listed here. Please go through the examples in the following order:
 
 1. [Starter](/qiskit/starter_example)
 2. [Profiling](/qiskit/profiling_example)
 3. [More Qubits](/qiskit/parser_example)
-4. [High Performance](/qiskit/HPC_example)
+4. [TOBEDONE-High Performance](/qiskit/TBD/HPC_example)
 
 ## Extra
 

@@ -32,7 +32,7 @@ def print_outputs(result):
 
 
 
-def run(num_qubits, num_shots, backend):
+def run(num_qubits, num_shots, do_profile, backend):
 
     qc = qiskit.QuantumCircuit(num_qubits) 
 
@@ -44,11 +44,13 @@ def run(num_qubits, num_shots, backend):
     
     print(qc)
     
-    pr = start_profile()
+    if do_profile:
+        pr = start_profile()
 
     job = backend.run([qc], shots=num_shots) 
     
-    stop_profile(pr)
+    if do_profile:
+        stop_profile(pr)
 
     result = job.result()
     print_outputs(result)
@@ -62,13 +64,18 @@ if __name__ == "__main__":
     
     parser.add_argument('--num_shots', type=int, default=100,
                         help="Number of shots to simulate.")
+    
+    # Whilst the above two are fairly straighforward, you can also use flags that do not assign a value but their inclusion/exclusion can be seen as a boolean
+    parser.add_argument('--profile', action='store_true', dest='do_profile', default=False,
+                        help="If this flag is included, profile")
 
     args = parser.parse_args()
 
     num_qubits = args.num_qubits
     num_shots = args.num_shots
+    do_profile = args.do_profile
     backend = Aer.get_backend('statevector_simulator')
 
-    run(num_qubits, num_shots, backend)
+    run(num_qubits, num_shots, do_profile, backend)
 
 
