@@ -24,10 +24,9 @@ def stop_profile(pr):
 
 
 def print_outputs(result):
-    print(result.results)
+    # print(result.results)
     counts = result.get_counts()
     print(counts)
-
 
 
 def run(num_qubits, num_shots, backend):
@@ -49,14 +48,18 @@ def run(num_qubits, num_shots, backend):
                             0  1 
     '''
 
+    qcs = [qc]
+
     pr = start_profile()
 
-    job = backend.run([qc], shots=num_shots) 
+    job = backend.run(qcs, shots=num_shots) 
     
     stop_profile(pr)
 
     result = job.result()
     print_outputs(result)
+
+    
 
 if __name__ == "__main__":
     num_qubits = 2

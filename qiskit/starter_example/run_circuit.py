@@ -4,7 +4,7 @@ import qiskit
 from qiskit_aer import Aer
 
 def print_outputs(result):
-    print(result.results)
+    # print(result.results) # Prints all information about the experiment, can be overwhelming at first
     counts = result.get_counts()
     print(counts)
 
@@ -30,11 +30,16 @@ def run(num_qubits, num_shots, backend):
                             0  1 
     '''
 
+    # Putting circuits in a python list gives better performance, even when just running a single circuit
+    qcs = [qc]
+
     # The trigger to run the circuit(s)
-    job = backend.run([qc], shots=num_shots) # shots is an optional parameter if you wish to run your circuit(s) multiple times
+    job = backend.run(qcs, shots=num_shots) # shots is an optional parameter if you wish to run your circuit(s) multiple times
     
     result = job.result()
     print_outputs(result)
+
+
 
 # __name__ == "__main__" is very idiomatic and so is good practice to use
 if __name__ == "__main__":

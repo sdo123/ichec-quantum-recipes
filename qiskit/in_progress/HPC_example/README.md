@@ -6,4 +6,6 @@
 
 ## Outputs
 
+# Put an example of output in the README.md, use-case
+
 ## How to use profiler

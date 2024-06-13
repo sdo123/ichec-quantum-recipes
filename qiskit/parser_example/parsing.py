@@ -1,5 +1,4 @@
 #!/usr/bin/python3
-# Plot two counts in the same figure with legends and colors specified.
  
 import qiskit
 from qiskit_aer import Aer
@@ -26,10 +25,9 @@ def stop_profile(pr):
 
 
 def print_outputs(result):
-    print(result.results)
+    # print(result.results)
     counts = result.get_counts()
     print(counts)
-
 
 
 def run(num_qubits, num_shots, do_profile, backend):
@@ -44,16 +42,20 @@ def run(num_qubits, num_shots, do_profile, backend):
     
     print(qc)
     
+    qcs = [qc]
+
     if do_profile:
         pr = start_profile()
 
-    job = backend.run([qc], shots=num_shots) 
+    job = backend.run(qcs, shots=num_shots) 
     
     if do_profile:
         stop_profile(pr)
 
     result = job.result()
     print_outputs(result)
+    
+
 
 if __name__ == "__main__":
 
