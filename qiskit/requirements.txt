@@ -2,5 +2,7 @@
 qiskit
 qiskit-aer
 
+# To version pin, simply use <package>==<version_num> , i.e., qiskit==1.1.0
+
 # For visualising profile outputs
 snakeviz 

@@ -1,6 +1,6 @@
 # Getting started
 
-There are several examples listed here, to both create the environment for and run them you will need a python interpreter. There are several ways to install python on linux/mac/windows, click [here](https://www.python.org/downloads/) for some information.
+There are several examples listed here, to both create the environment for and run them you will need a python interpreter. There are several ways to install python on linux/mac/windows, click [here](https://www.python.org/downloads/) for some setup information.
 
 ## Why use an environment
 
@@ -32,17 +32,15 @@ NOTE: we are using the venv module for our virtual environment here for simplici
 There are several examples listed here. Please go through the examples in the following order:
 
 1. [Starter](/qiskit/starter_example)
-2. [Profiling](/qiskit/profiling_example)
-3. [More Qubits](/qiskit/parser_example)
-4. [TOBEDONE-High Performance](/qiskit/TBD/HPC_example)
+2. [Using a profiler](/qiskit/profiling_example)
+3. [Passing parameters](/qiskit/parser_example)
+4. [UNFINISHED-High Performance/parallelism](/qiskit/in_progress/HPC_example)
 
 ## Extra
 
 ### Breakdown
 
-Line by line breakdown:
-
- - `$ python3 -m venv my_venv` python's -m stands for module, so, here, we are calling the virtual environment (venv) module to create our environment under the directory `my_venv`  
+ - `$ python3 -m venv my_venv` python's -m stands for module, so here we are calling the virtual environment (venv) module to create our environment under the directory `my_venv`  
 
  - `$ source my_venv/bin/activate` `source` executes the contents of the file passed to it, in this case `my_venv/bin/activate`, which activates the environment.
 
