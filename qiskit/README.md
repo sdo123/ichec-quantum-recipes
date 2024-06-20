@@ -9,7 +9,7 @@ Virtual environments help isolate dependencies and ensure that, for a particular
 
 ## Setting up your virtual environment
 
-Once you have a python interpreter you can create the environment for these examples here by executing the following commands:
+Once you have a python interpreter you can create the environment for these examples here by creating a document containing all the python packages required, `requirements.txt`, and then executing the following commands:
 
 ```sh
 $ python3 -m venv my_venv
@@ -17,7 +17,7 @@ $ source my_venv/bin/activate
 $ pip install -r requirements.txt --no-cache-dir
 ```
 
-Now you will be in the environment to run the examples. It will also be saved under `my_venv` so if you have done this and come back at another point you can simply enter:
+Now you will be in the environment to run the examples, you can also continue to `pip install` packages as normal. This environment is entirely saved under `my_venv` so if you have done this and come back at another point you can simply reactivate the environment:
 
 ```sh
 $ source my_venv/bin/activate
