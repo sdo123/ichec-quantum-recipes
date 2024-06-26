@@ -11,3 +11,5 @@ To run `parsing.py`:
 ```sh
 $ python3 parsing.py --num_qubits 10 --num_shots 100 --profile 
 ```
+
+Please next look at [parsing on GPU](/qiskit/parsing_gpu/).
