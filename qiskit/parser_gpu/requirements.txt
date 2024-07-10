@@ -1,0 +1,6 @@
+qiskit
+qiskit-aer
+qiskit-aer-gpu
+qiskit-aer-gpu-cu11
+pyyaml
+pathlib

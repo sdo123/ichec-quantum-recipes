@@ -34,7 +34,8 @@ There are several examples listed here. Please go through the examples in the fo
 1. [Starter](/qiskit/starter_example)
 2. [Using a profiler](/qiskit/profiling_example)
 3. [Passing parameters](/qiskit/parser_example)
-4. [UNFINISHED-High Performance/parallelism](/qiskit/in_progress/HPC_example)
+3. [Passing parameters on GPUs](/qiskit/parser_gpu)
+5. [UNFINISHED-High Performance/parallelism](/qiskit/in_progress/HPC_example)
 
 ## Extra
 
