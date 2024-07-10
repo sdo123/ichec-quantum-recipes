@@ -2,7 +2,9 @@
 
 import qiskit
 from qiskit_aer import Aer
-import cProfile, pstats, io
+import cProfile
+import pstats
+import io
 from pstats import SortKey
 import argparse
 
@@ -11,6 +13,7 @@ def start_profile():
     pr = cProfile.Profile()
     pr.enable()
     return pr
+
 
 def stop_profile(pr):
     pr.disable()
@@ -30,11 +33,11 @@ def print_outputs(result):
     print(counts)
 
 
-def define_backend(num_cores, num_parallel_exp, circuit_parallel_threshold):
+def define_backend(num_cores, num_parallel_exp, parallel_threshold):
     backend = Aer.get_backend('statevector_simulator')
     backend.set_options(max_parallel_threads=num_cores)
     backend.set_options(max_parallel_experiments=num_parallel_exp)
-    backend.set_options(statevector_parallel_threshold=circuit_parallel_threshold)
+    backend.set_options(statevector_parallel_threshold=parallel_threshold)
     return backend
 
 
@@ -52,7 +55,6 @@ def run(backend, num_qubits, do_profile, num_circuits):
         qc.measure_all()
         qcs.append(qc)
 
-
     if do_profile:
         pr = start_profile()
 
@@ -66,24 +68,26 @@ def run(backend, num_qubits, do_profile, num_circuits):
     print_outputs(result)
 
 
-
 if __name__ == "__main__":
-
     parser = argparse.ArgumentParser()
-    parser.add_argument('--num_qubits', type=int, default=10,
+    parser.add_argument('--num_qubits', type=int, default=5,
                         help="Number of qubits to simulate over.")
-    parser.add_argument('--num_shots', type=int, default=100,
+    parser.add_argument('--num_shots', type=int, default=1,
                         help="Number of shots to simulate.")
-    parser.add_argument('--num_circuits', type=int, default=30,
+    parser.add_argument('--num_circuits', type=int, default=100,
                         help="Number of circuits to simulate.")
     parser.add_argument('--num_cores', type=int, default=0,
-                        help="Number of CPU cores to use, default of 0 uses all available cores.")
+                        help="Number of CPU cores to use, default of 0 uses \
+                            all available cores.")
     parser.add_argument('--num_parallel_exp', type=int, default=1,
                         help="Number of experiments to run in parallel.")
-    parser.add_argument('--single_circuit_parallelisation_threshold', type=int, default=14,
-                        help="Number of Qubits at which to parallelise the running of single circuits themselves.")
+    parser.add_argument('--single_circuit_parallel_threshold', type=int,
+                        default=14,
+                        help="Number of Qubits at which to parallelise the \
+                            running of single circuits themselves.")
 
-    parser.add_argument('--profile', action='store_true', dest='do_profile', default=False,
+    parser.add_argument('--profile', action='store_true', dest='do_profile',
+                        default=False,
                         help="If this flag is included, profile")
 
     args = parser.parse_args()
@@ -92,9 +96,9 @@ if __name__ == "__main__":
     num_circuits = args.num_circuits
     num_cores = args.num_cores
     num_parallel_exp = args.num_parallel_exp
-    single_circuit_parallelisation_threshold = args.single_circuit_parallelisation_threshold
+    parallel_threshold = args.single_circuit_parallel_threshold
     do_profile = args.do_profile
 
-    backend = define_backend(num_cores, num_parallel_exp, single_circuit_parallelisation_threshold)
+    backend = define_backend(num_cores, num_parallel_exp, parallel_threshold)
 
     run(backend, num_qubits, do_profile, num_circuits)

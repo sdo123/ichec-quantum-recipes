@@ -1,8 +1,10 @@
 #!/usr/bin/python3
- 
+
 import qiskit
 from qiskit_aer import Aer
-import cProfile, pstats, io
+import cProfile
+import pstats
+import io
 from pstats import SortKey
 import argparse
 
@@ -11,6 +13,7 @@ def start_profile():
     pr = cProfile.Profile()
     pr.enable()
     return pr
+
 
 def stop_profile(pr):
     pr.disable()
@@ -32,29 +35,28 @@ def print_outputs(result):
 
 def run(num_qubits, num_shots, do_profile, backend):
 
-    qc = qiskit.QuantumCircuit(num_qubits) 
+    qc = qiskit.QuantumCircuit(num_qubits)
 
     for q in range(num_qubits):
-        qc.h(q) 
+        qc.h(q)
     for q in range(num_qubits-1):
-        qc.cx(q, q+1) 
-    qc.measure_all() 
-    
+        qc.cx(q, q+1)
+    qc.measure_all()
+
     print(qc)
-    
+
     qcs = [qc]
 
     if do_profile:
         pr = start_profile()
 
-    job = backend.run(qcs, shots=num_shots) 
-    
+    job = backend.run(qcs, shots=num_shots)
+
     if do_profile:
         stop_profile(pr)
 
     result = job.result()
     print_outputs(result)
-    
 
 
 if __name__ == "__main__":
@@ -63,12 +65,14 @@ if __name__ == "__main__":
 
     parser.add_argument('--num_qubits', type=int, default=10,
                         help="Number of qubits to simulate over.")
-    
+
     parser.add_argument('--num_shots', type=int, default=100,
                         help="Number of shots to simulate.")
-    
-    # Whilst the above two are fairly straighforward, you can also use flags that do not assign a value but their inclusion/exclusion can be seen as a boolean
-    parser.add_argument('--profile', action='store_true', dest='do_profile', default=False,
+
+    # Whilst the above two are fairly straighforward, you can also use flags
+    # that do not assign a value but their inclusion can be seen as a boolean
+    parser.add_argument('--profile', action='store_true', dest='do_profile',
+                        default=False,
                         help="If this flag is included, profile")
 
     args = parser.parse_args()
@@ -79,5 +83,3 @@ if __name__ == "__main__":
     backend = Aer.get_backend('statevector_simulator')
 
     run(num_qubits, num_shots, do_profile, backend)
-
-
