@@ -33,11 +33,11 @@ def print_outputs(result):
     print(counts)
 
 
-def define_backend(num_cores, num_parallel_exp, parallel_threshold):
+# The backend is created in a function as its definition is now more complex
+def define_backend(num_cores, num_parallel_exp):
     backend = Aer.get_backend('statevector_simulator')
     backend.set_options(max_parallel_threads=num_cores)
     backend.set_options(max_parallel_experiments=num_parallel_exp)
-    backend.set_options(statevector_parallel_threshold=parallel_threshold)
     return backend
 
 
@@ -69,11 +69,10 @@ def run(backend, num_qubits, do_profile, num_circuits):
 
 
 if __name__ == "__main__":
+    # Idiomatically, parser sections go at the start of main
     parser = argparse.ArgumentParser()
     parser.add_argument('--num_qubits', type=int, default=5,
                         help="Number of qubits to simulate over.")
-    parser.add_argument('--num_shots', type=int, default=1,
-                        help="Number of shots to simulate.")
     parser.add_argument('--num_circuits', type=int, default=100,
                         help="Number of circuits to simulate.")
     parser.add_argument('--num_cores', type=int, default=0,
@@ -81,24 +80,20 @@ if __name__ == "__main__":
                             all available cores.")
     parser.add_argument('--num_parallel_exp', type=int, default=1,
                         help="Number of experiments to run in parallel.")
-    parser.add_argument('--single_circuit_parallel_threshold', type=int,
-                        default=14,
-                        help="Number of Qubits at which to parallelise the \
-                            running of single circuits themselves.")
 
+    # Whilst the above two are fairly straighforward, you can also use flags
+    # that do not assign a value but their inclusion can be seen as a boolean
     parser.add_argument('--profile', action='store_true', dest='do_profile',
                         default=False,
                         help="If this flag is included, profile")
 
     args = parser.parse_args()
     num_qubits = args.num_qubits
-    num_shots = args.num_shots
     num_circuits = args.num_circuits
     num_cores = args.num_cores
     num_parallel_exp = args.num_parallel_exp
-    parallel_threshold = args.single_circuit_parallel_threshold
     do_profile = args.do_profile
 
-    backend = define_backend(num_cores, num_parallel_exp, parallel_threshold)
+    backend = define_backend(num_cores, num_parallel_exp)
 
     run(backend, num_qubits, do_profile, num_circuits)

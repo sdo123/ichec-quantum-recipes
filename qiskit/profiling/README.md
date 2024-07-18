@@ -1,4 +1,4 @@
-# Profiling example
+# Profiling
 
 ## What is cProfile
 
@@ -12,7 +12,7 @@ It can output this data as a string but also be dumped into a html output, in or
 
 There are many tools to visualise the ouput from cProfile. A simple one is called Snakeviz, included here in requirements.txt, which opens an interactive breakdown of the timings in a browser.
 
-To use, once the `profiling.py` has been run:
+To use, once the script has been run:
 
 ```sh
 $ snakeviz -s profile.prof 
@@ -24,4 +24,4 @@ For a full breakdown on how to use the tool: [SnakeViz](https://jiffyclub.github
 
 
 
-Please next look at [parsing](/qiskit/parser_example/)
+Please next look at [Parallelising a Single Circuit](/qiskit/parallelising_single_circuit)

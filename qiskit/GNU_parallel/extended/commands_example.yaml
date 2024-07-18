@@ -1,0 +1,6 @@
+script: python3 path/to/quantum/qiskit/script_to_run.py
+
+parameters:
+  - --flag: [value1, value2]
+  - --boolean_flag
+  - --third_flag: [different_value1, different_value2]
