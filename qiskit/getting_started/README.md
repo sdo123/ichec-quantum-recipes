@@ -1,12 +1,12 @@
-# Starter example
+# Getting Started
 
-`run_circuit.py` is a simple script that runs a 2-qubit bell-state preparation circuit for 100-shots.
+Here is a simple script that runs a 2-qubit bell-state preparation circuit for 100-shots.
 
 
 If you are in the environment created previously, you can run the example:
 
 ```sh
-$ python3 run_circuit.py
+$ python3 launch.py
 ```
 
 You should see an output like:
@@ -25,4 +25,4 @@ meas: 2/══════════════╩══╩═
 
 This shows a visualisation of the circuit and the result counts. 
 
-Most of the program and these outputs will be repeated in the following examples. Please next look at [profiling](/qiskit/profiling_example/)
+Most of the program and these outputs will be repeated in the following examples. Please next look at [Performance Profiling](/qiskit/profiling)

@@ -6,3 +6,6 @@ qiskit-aer
 
 # For visualising profile outputs
 snakeviz 
+
+# For running configs
+pyyaml

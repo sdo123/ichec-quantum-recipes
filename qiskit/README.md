@@ -31,15 +31,20 @@ NOTE: we are using the venv module for our virtual environment here for simplici
 
 There are several examples listed here. Please go through the examples in the following order:
 
-1. [Starter](/qiskit/starter_example)
-2. [Using a profiler](/qiskit/profiling_example)
-3. [Passing parameters](/qiskit/parser_example)
-3. [Passing parameters on GPUs](/qiskit/parser_gpu)
-5. [UNFINISHED-High Performance/parallelism](/qiskit/in_progress/HPC_example)
+### First Steps
+1. [Getting Started](/qiskit/getting_started): Introducing quantum circuit simulation with Qiskit.
+2. [Performance Profiling](/qiskit/profiling): Explaining how to profile Python code with cProfile and understand the outputs.
+### Running Efficiently
+4. [Parallelising a Single Circuit](/qiskit/parallelising_single_circuit): Using Qiskit's built in statevector backend options to parallelise simulations of a single circuit.
+3. [Processing Circuit Batches](/qiskit/parallelising_circuits): Using Qiskit's built in statevector backend options to parallelise simulations of a single circuit.
+### HPC parallelisation
+5. [Running on HPC/Slurm Systems](/qiskit/using_slurm): Setting up and running jobs on a typical hpc/slurm system.
+6. [Batch HPC Tasks](/qiskit/GNU_parallel): Running multiple jobs simultaneously to maximise use of resources.
+7. [Using GPUs](/qiskit/using_gpu): Running single circuit parallelisations on the GPU
 
 ## Extra
 
-### Breakdown
+### Virtual environment breakdown
 
  - `$ python3 -m venv my_venv` python's -m stands for module, so here we are calling the virtual environment (venv) module to create our environment under the directory `my_venv`  
 

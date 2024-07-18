@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 
 import qiskit
-from qiskit_aer import Aer
+from qiskit_aer import AerSimulator
 import cProfile
 import pstats
 import io
@@ -69,10 +69,8 @@ if __name__ == "__main__":
     parser.add_argument('--num_shots', type=int, default=100,
                         help="Number of shots to simulate.")
 
-    # Whilst the above two are fairly straighforward, you can also use flags
-    # that do not assign a value but their inclusion can be seen as a boolean
-    parser.add_argument('--profile', action='store_true', dest='do_profile',
-                        default=False,
+    parser.add_argument('--profile', action='store_true',
+                        dest='do_profile', default=False,
                         help="If this flag is included, profile")
 
     args = parser.parse_args()
@@ -80,6 +78,7 @@ if __name__ == "__main__":
     num_qubits = args.num_qubits
     num_shots = args.num_shots
     do_profile = args.do_profile
-    backend = Aer.get_backend('statevector_simulator')
+    backend = AerSimulator(method='statevector', device='GPU',
+                           cuStateVec_enable=True)
 
     run(num_qubits, num_shots, do_profile, backend)
