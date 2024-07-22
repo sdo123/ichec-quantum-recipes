@@ -34,20 +34,10 @@ There are several examples listed here. Please go through the examples in the fo
 ### First Steps
 1. [Getting Started](/qiskit/getting_started): Introducing quantum circuit simulation with Qiskit.
 2. [Performance Profiling](/qiskit/profiling): Explaining how to profile Python code with cProfile and understand the outputs.
-### Running Efficiently
-4. [Parallelising a Single Circuit](/qiskit/parallelising_single_circuit): Using Qiskit's built in statevector backend options to parallelise simulations of a single circuit.
-3. [Processing Circuit Batches](/qiskit/parallelising_circuits): Using Qiskit's built in statevector backend options to parallelise simulations of a single circuit.
-### HPC parallelisation
+### Qiskit Parallelisation
+3. [Parallelising a Single Circuit](/qiskit/parallelising_single_circuit): Using Qiskit's built in statevector backend options to parallelise simulations of a single circuit.
+4. [Processing Circuit Batches](/qiskit/parallelising_circuits): Using Qiskit's built in statevector backend options to parallelise a Python list of circuits.
+### HPC Parallelisation
 5. [Running on HPC/Slurm Systems](/qiskit/using_slurm): Setting up and running jobs on a typical hpc/slurm system.
 6. [Batch HPC Tasks](/qiskit/GNU_parallel): Running multiple jobs simultaneously to maximise use of resources.
 7. [Using GPUs](/qiskit/using_gpu): Running single circuit parallelisations on the GPU
-
-## Extra
-
-### Virtual environment breakdown
-
- - `$ python3 -m venv my_venv` python's -m stands for module, so here we are calling the virtual environment (venv) module to create our environment under the directory `my_venv`  
-
- - `$ source my_venv/bin/activate` `source` executes the contents of the file passed to it, in this case `my_venv/bin/activate`, which activates the environment.
-
- - `$ pip install -r requirements.txt --no-cache-dir` installs all (`-r`) the packages listed in `requirements.txt` NOTE: `--no-cache-dir` isn't necessary but will reduce the size of the environment.
