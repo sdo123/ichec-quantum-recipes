@@ -1,6 +1,6 @@
 # Getting started
 
-There are several examples listed here, to both create the environment for and run them you will need a python interpreter. There are several ways to install python on linux/mac/windows, click [here](https://www.python.org/downloads/) for some setup information.
+There are a few examples listed here, to both create the environment for and run them you will need a python interpreter. There are several ways to install python on linux/mac/windows, click [here](https://www.python.org/downloads/) for some setup information.
 
 ## Why use an environment
 
