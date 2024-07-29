@@ -24,6 +24,9 @@ echo "start"
 # This is the most recent Python module on Meluxina, will be different for other systems
 module load Python/3.11.3-GCCcore-12.3.0
 
+# This is to load GNU Parallel, again unique to Meluxina
+module load env/staging/2023.1 parallel/20230722-GCCcore-12.3.0
+
 # Find the path to the repo checkout
 if [ -z $SOURCE_DIR ]; then
     echo "Error: Set the SOURCE_DIR env variable to the qiskit section of the quantum repo checkout"; exit 1

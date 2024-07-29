@@ -8,11 +8,11 @@ In the previous examples, the problem itself could be parallelised due to runnin
 
 ## Installation
 
-Parallel is available in many package managers (e.g. brew, apt etc.) and general installation information is available on the GNU site: [Official Downloads](https://www.gnu.org/software/parallel/#:~:text=cat%20%7C%20bash.-,Download,-Stable%20source%20releases). Without access to root/sudo (as is typically the case on a HPC node) it may need to be built from source.
+Parallel is available in many package managers (e.g. brew, apt etc.) and general installation information is available on the GNU site: [Official Downloads](https://www.gnu.org/software/parallel/#:~:text=cat%20%7C%20bash.-,Download,-Stable%20source%20releases). Without access to root/sudo (as is typically the case on a HPC node) if it is not available as a module it may need to be built from source.
 
 ### Building from source
 
-We can use the command line on login node to install Parallel on HPC systems (non-root/sudo machines):
+We can use the command line on the login node to install Parallel on HPC systems (non-root/sudo machines):
 
 ```sh
 $ wget https://ftpmirror.gnu.org/parallel/parallel-latest.tar.bz2
