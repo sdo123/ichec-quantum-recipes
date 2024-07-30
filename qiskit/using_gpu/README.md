@@ -1,4 +1,4 @@
-# Running parser example on GPUs
+# Running on GPUs
 
 Aer is a high performance simulator for quantum circuits written in Qiskit, that includes realistic noise models. [https://github.com/Qiskit/qiskit-aer]
 
@@ -57,5 +57,5 @@ To run in the python virtual environment::
 
 ```sh
 source venv/.venv/bin/activate
-python3 parsing.py --num_qubits 25
+python3 using_gpu.py --num_qubits 25
 ```
