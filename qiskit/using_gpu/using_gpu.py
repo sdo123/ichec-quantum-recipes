@@ -39,8 +39,8 @@ def run(num_qubits, num_shots, do_profile, backend):
 
     for q in range(num_qubits):
         qc.h(q)
-    for q in range(num_qubits-1):
-        qc.cx(q, q+1)
+    for q in range(num_qubits - 1):
+        qc.cx(q, q + 1)
     qc.measure_all()
 
     print(qc)
@@ -63,22 +63,27 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
 
-    parser.add_argument('--num_qubits', type=int, default=10,
-                        help="Number of qubits to simulate over.")
+    parser.add_argument(
+        "--num_qubits", type=int, default=10, help="Number of qubits to simulate over."
+    )
 
-    parser.add_argument('--num_shots', type=int, default=100,
-                        help="Number of shots to simulate.")
+    parser.add_argument(
+        "--num_shots", type=int, default=100, help="Number of shots to simulate."
+    )
 
-    parser.add_argument('--profile', action='store_true',
-                        dest='do_profile', default=False,
-                        help="If this flag is included, profile")
+    parser.add_argument(
+        "--profile",
+        action="store_true",
+        dest="do_profile",
+        default=False,
+        help="If this flag is included, profile",
+    )
 
     args = parser.parse_args()
 
     num_qubits = args.num_qubits
     num_shots = args.num_shots
     do_profile = args.do_profile
-    backend = AerSimulator(method='statevector', device='GPU',
-                           cuStateVec_enable=True)
+    backend = AerSimulator(method="statevector", device="GPU", cuStateVec_enable=True)
 
     run(num_qubits, num_shots, do_profile, backend)

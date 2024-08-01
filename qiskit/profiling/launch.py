@@ -41,7 +41,7 @@ def run(num_qubits, num_shots, backend):
     qc.measure_all()
 
     print(qc)
-    '''
+    """
                 ┌───┐      ░ ┌─┐
            q_0: ┤ H ├──■───░─┤M├───
                 └───┘┌─┴─┐ ░ └╥┘┌─┐
@@ -49,7 +49,7 @@ def run(num_qubits, num_shots, backend):
                      └───┘ ░  ║ └╥┘
         meas: 2/══════════════╩══╩═
                             0  1
-    '''
+    """
 
     qcs = [qc]
 
@@ -66,6 +66,6 @@ def run(num_qubits, num_shots, backend):
 if __name__ == "__main__":
     num_qubits = 2
     num_shots = 100
-    backend = Aer.get_backend('statevector_simulator')
+    backend = Aer.get_backend("statevector_simulator")
 
     run(num_qubits, num_shots, backend)
