@@ -8,7 +8,7 @@ from pathlib import Path
 
 def parse_yaml_file(path: str):
     config_path = Path(path).resolve()
-    with open(config_path, 'r') as stream:
+    with open(config_path, "r") as stream:
         conf = yaml.safe_load(stream)
     return conf
 
@@ -39,7 +39,7 @@ class Jobs:
         if isinstance(curr_parameter_dict, str):
             parameter = curr_parameter_dict
             curr_flags.append(parameter)
-            self.trawl_parameters(curr_flags, curr_i+1)
+            self.trawl_parameters(curr_flags, curr_i + 1)
         else:
             parameter = list(curr_parameter_dict.keys())[0]
             values = curr_parameter_dict[parameter]
@@ -49,18 +49,26 @@ class Jobs:
                     new_flags.append(flag)
                 new_flags.append(parameter)
                 new_flags.append(v)
-                self.trawl_parameters(new_flags, curr_i+1)
+                self.trawl_parameters(new_flags, curr_i + 1)
 
 
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
 
-    parser.add_argument('--config', required=True, type=Path,
-                        help="Config file containing the python script and all\
-                            the parameters with their values for the jobs.")
-    parser.add_argument('--out_file', default="commands.txt", type=Path,
-                        help="File to place the commands into.")
+    parser.add_argument(
+        "--config",
+        required=True,
+        type=Path,
+        help="Config file containing the python script and all\
+                            the parameters with their values for the jobs.",
+    )
+    parser.add_argument(
+        "--out_file",
+        default="commands.txt",
+        type=Path,
+        help="File to place the commands into.",
+    )
     args = parser.parse_args()
     config = args.config
 

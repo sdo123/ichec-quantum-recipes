@@ -34,7 +34,7 @@ def print_outputs(result):
 
 
 def define_backend(num_cores, parallel_threshold, use_gpu):
-    backend = Aer.get_backend('statevector_simulator')
+    backend = Aer.get_backend("statevector_simulator")
     backend.set_options(max_parallel_threads=num_cores)
     backend.set_options(statevector_parallel_threshold=parallel_threshold)
     backend.set_options(max_parallel_experiments=1)
@@ -46,7 +46,7 @@ def run(backend, num_qubits, do_profile):
     for idx in range(num_qubits):
         qc.h(idx)
     for idx in range(num_qubits - 1):
-        qc.cx(idx, idx+1)
+        qc.cx(idx, idx + 1)
     qc.measure_all()
 
     if do_profile:
@@ -64,18 +64,30 @@ def run(backend, num_qubits, do_profile):
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
-    parser.add_argument('--num_qubits', type=int, default=25,
-                        help="Number of qubits to simulate over.")
-    parser.add_argument('--num_cores', type=int, default=0,
-                        help="Number of CPU cores to use, \
-                            default of 0 uses all available cores.")
-    parser.add_argument('--single_circuit_parallel_threshold',
-                        type=int, default=14,
-                        help="Number of Qubits at which to parallelise \
-                            the running of single circuits themselves.")
-    parser.add_argument('--profile', action='store_true', dest='do_profile',
-                        default=False,
-                        help="If this flag is included, profile")
+    parser.add_argument(
+        "--num_qubits", type=int, default=25, help="Number of qubits to simulate over."
+    )
+    parser.add_argument(
+        "--num_cores",
+        type=int,
+        default=0,
+        help="Number of CPU cores to use, \
+                            default of 0 uses all available cores.",
+    )
+    parser.add_argument(
+        "--single_circuit_parallel_threshold",
+        type=int,
+        default=14,
+        help="Number of Qubits at which to parallelise \
+                            the running of single circuits themselves.",
+    )
+    parser.add_argument(
+        "--profile",
+        action="store_true",
+        dest="do_profile",
+        default=False,
+        help="If this flag is included, profile",
+    )
 
     args = parser.parse_args()
     num_qubits = args.num_qubits

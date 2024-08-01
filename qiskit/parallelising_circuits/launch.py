@@ -35,7 +35,7 @@ def print_outputs(result):
 
 # The backend is created in a function as its definition is now more complex
 def define_backend(num_cores, num_parallel_exp):
-    backend = Aer.get_backend('statevector_simulator')
+    backend = Aer.get_backend("statevector_simulator")
     backend.set_options(max_parallel_threads=num_cores)
     backend.set_options(max_parallel_experiments=num_parallel_exp)
     return backend
@@ -51,7 +51,7 @@ def run(backend, num_qubits, do_profile, num_circuits):
         for idx in range(num_qubits):
             qc.h(idx)
         for idx in range(num_qubits - 1):
-            qc.cx(idx, idx+1)
+            qc.cx(idx, idx + 1)
         qc.measure_all()
         qcs.append(qc)
 
@@ -71,21 +71,35 @@ def run(backend, num_qubits, do_profile, num_circuits):
 if __name__ == "__main__":
     # Idiomatically, parser sections go at the start of main
     parser = argparse.ArgumentParser()
-    parser.add_argument('--num_qubits', type=int, default=5,
-                        help="Number of qubits to simulate over.")
-    parser.add_argument('--num_circuits', type=int, default=100,
-                        help="Number of circuits to simulate.")
-    parser.add_argument('--num_cores', type=int, default=0,
-                        help="Number of CPU cores to use, default of 0 uses \
-                            all available cores.")
-    parser.add_argument('--num_parallel_exp', type=int, default=1,
-                        help="Number of experiments to run in parallel.")
+    parser.add_argument(
+        "--num_qubits", type=int, default=5, help="Number of qubits to simulate over."
+    )
+    parser.add_argument(
+        "--num_circuits", type=int, default=100, help="Number of circuits to simulate."
+    )
+    parser.add_argument(
+        "--num_cores",
+        type=int,
+        default=0,
+        help="Number of CPU cores to use, default of 0 uses \
+                            all available cores.",
+    )
+    parser.add_argument(
+        "--num_parallel_exp",
+        type=int,
+        default=1,
+        help="Number of experiments to run in parallel.",
+    )
 
     # Whilst the above two are fairly straighforward, you can also use flags
     # that do not assign a value but their inclusion can be seen as a boolean
-    parser.add_argument('--profile', action='store_true', dest='do_profile',
-                        default=False,
-                        help="If this flag is included, profile")
+    parser.add_argument(
+        "--profile",
+        action="store_true",
+        dest="do_profile",
+        default=False,
+        help="If this flag is included, profile",
+    )
 
     args = parser.parse_args()
     num_qubits = args.num_qubits

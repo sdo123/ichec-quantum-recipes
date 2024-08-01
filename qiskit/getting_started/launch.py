@@ -25,7 +25,7 @@ def run(num_qubits, num_shots, backend):
     # Possible gates: https://docs.quantum.ibm.com/api/qiskit/circuit_library
 
     print(qc)
-    '''
+    """
                 ┌───┐      ░ ┌─┐
            q_0: ┤ H ├──■───░─┤M├───
                 └───┘┌─┴─┐ ░ └╥┘┌─┐
@@ -33,7 +33,7 @@ def run(num_qubits, num_shots, backend):
                      └───┘ ░  ║ └╥┘
         meas: 2/══════════════╩══╩═
                             0  1
-    '''
+    """
 
     # Putting circuits in a python list gives better performance,
     # even when just running a single circuit
@@ -50,6 +50,6 @@ def run(num_qubits, num_shots, backend):
 if __name__ == "__main__":
     num_qubits = 2
     num_shots = 100
-    backend = Aer.get_backend('statevector_simulator')
+    backend = Aer.get_backend("statevector_simulator")
 
     run(num_qubits, num_shots, backend)
