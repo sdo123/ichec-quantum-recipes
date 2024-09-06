@@ -1,3 +1,11 @@
-.venv/
-my_venv
-profile.prof
+.venv
+qiskit_profiling/scaling/ScalingOutputs
+*.pyc
+*.prof
+*.dot
+.DS_Store
+*.trace
+test.yaml
+*.aux
+reports/gantt/*.log
+.vscode
