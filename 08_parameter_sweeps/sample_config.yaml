@@ -1,0 +1,13 @@
+title: "my_benchmark"
+program: "icquantum benchmark"  
+
+parameters:
+    num_qubits: [5, 10]
+    num_circuits: 30
+    num_iters: 1
+    parallelization_threshold: 21
+    circuit: ["sample", "mqtbench:ae",
+                "mqtbench:dj", 
+                "mqtbench:ghz", 
+                "mqtbench:graphstate",
+                "mqtbench:grover-noancilla"]
