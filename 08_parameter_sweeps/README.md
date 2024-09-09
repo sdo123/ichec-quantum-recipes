@@ -1,27 +1,23 @@
 # Benchmarking
 
-# WORK IN PROGRESS #
-
-THIS SECTION IS A WORK IN PROGRSS - IT IS NOT READY FOR USE YET
-
 This section has some notes and scripts for benchmarking quantum circuit simulations with Qiskit.
 
 The benchmarking scripts require a Python interpreter and (optional) GPU studies require an NVIDIA GPU and CUDA 12.
 
 # Running Locally #
 
-To install dependencies do:
+To install ICHEC's quantum circuit benchmark library do:
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install icquantum
 ```
 
-To simulate a single circuit type from the benchmark collection do:
+To simulate a single circuit type from the benchmark do:
 
 ```sh
-python launch.py --circuit sample
+icquantum --circuit sample
 ```
 
 Where `sample` is the name of a particular circuit in the benchmark. By default this will produce a file `quantum_simulation.json` with simulation results, which will look something like:
@@ -54,44 +50,41 @@ To run a benchmark over multiple circuit types and simulation settings we can us
 
 ``` yaml
 title: "my_benchmark"
-program: "launch.py"  
+program: "icquantum benchmark"  
 
 parameters:
-    num_qubits: [16, 20]
-    num_circuits: 50
+    num_qubits: [5, 10]
+    num_circuits: 30
     num_iters: 1
     parallelization_threshold: 21
-    run_timer: True
     circuit: ["sample", "mqtbench:ae",
                 "mqtbench:dj", 
                 "mqtbench:ghz", 
                 "mqtbench:graphstate",
-                "mqtbench:grover-noancilla", 
-                "mqtbench:grover-v-chain"]
+                "mqtbench:grover-noancilla"]
 ```
 
-The launch `program` or script should be in the system `PATH`. Listed parameters are passed as command line arguments to the `program` in the form `--key value`. Parameter value lists are expanded such that there is a program launch for each combination of values in the list. In the above example the `circuit` with label `ae` will run with `16` and `20` qubits. Followed by circuit `sample` with the same. The circuit labels are namespaced according to their collection, eg. [mqtbench](https://github.com/cda-tum/mqt-bench). Circuits without namespaces are built in to this library.
+Listed parameters are passed as command line arguments to the `program` in the form `--key value`. Parameter value lists are expanded such that there is a program launch for each combination of values in the list. In the above example the `circuit` with label `mqtbench:ae` will run with `16` and `20` qubits. Followed by circuit `sample` with the same. The circuit labels are namespaced according to their collection, eg. [mqtbench](https://github.com/cda-tum/mqt-bench). Circuits without namespaces are built in to the `icquantum` library.
 
 We launch the benchmark parameter sweep with:
 
 ``` shell
-icflow sweep --config my_config.yaml
+icflow sweep --config sample_config.yaml
 ```
 
-which will produce results in: 
+This will create a directory `sweep_{title}_{timestamp}` where `title` is provided in the config and `timestamp` is the launch time. This directory will contain a directory for each task (combination of input parameters) with name `task_{task_id}` where `task_id` is a unique identifier for the task.
 
+Each task directory will contain the following files:
 
+* `quantum_simulation.json`: Results of the quantum simulation, input parameters and runtime
+* `task.json`: Details of the computational task, including id, launch settings and status
+* `task_stdout.txt`, `task_stderr.txt`: Capture of the task's stdout and stderr streams
 
-## HPC
+You can run post-processing scripts over the sweep directory to collate and compare results of the tasks.
+
+# Running on HPC
 
 To run on a HPC system we use two slurm submission scripts. The first sets up the runtime environment and needs to only be run once. The second submits the benchmark job.
-
-The scripts expect two environment variables:
-
-```sh
-export SOURCE_DIR='path/to/git/repo/checkout'
-export VENV_DIR='desired/python_virtual_environment/location'
-```
 
 To set up the runtime environment run the following once:
 
@@ -99,13 +92,15 @@ To set up the runtime environment run the following once:
 sbatch hpc/setup.sh
 ```
 
-To run `launch.py` with default parameters do:
+To run launch the benchmark do:
 
 ```sh
-sbatch hpc/run.sh 
+sbatch hpc/run.sh sample_config.yaml
 ```
 
-### GPU
+## GPU ##
+
+WORK IN PROGRESS - GPU SUPPORT IS STILL BEING TESTED
 
 To run with GPUs with you can set up the environment with:
 
