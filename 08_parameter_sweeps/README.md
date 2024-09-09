@@ -17,7 +17,7 @@ pip install icquantum
 To simulate a single circuit type from the benchmark do:
 
 ```sh
-icquantum --circuit sample
+icquantum benchmark --circuit sample
 ```
 
 Where `sample` is the name of a particular circuit in the benchmark. By default this will produce a file `quantum_simulation.json` with simulation results, which will look something like:
