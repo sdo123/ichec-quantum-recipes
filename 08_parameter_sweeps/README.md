@@ -64,7 +64,7 @@ parameters:
                 "mqtbench:graphstate"]
 ```
 
-Listed parameters are passed as command line arguments to the `program` in the form `--key value`. Parameter value lists are expanded such that there is a program launch for each combination of values in the list. In the above example the `circuit` with label `mqtbench:ae` will run with `16` and `20` qubits. Followed by circuit `sample` with the same. The circuit labels are namespaced according to their collection, eg. [mqtbench](https://github.com/cda-tum/mqt-bench). Circuits without namespaces are built in to the `icquantum` library.
+Listed parameters are passed as command line arguments to the `program` in the form `--key value`. Parameter value lists are expanded such that there is a program launch for each combination of values in the list. In the above example the `circuit` with label `sample` will run with `2` to `10` qubits. Followed by circuit `mqtbench:ae` with the same. The circuit labels are namespaced according to their collection, eg. [mqtbench](https://github.com/cda-tum/mqt-bench). Circuits without namespaces are built in to the `icquantum` library.
 
 We launch the benchmark parameter sweep with:
 
