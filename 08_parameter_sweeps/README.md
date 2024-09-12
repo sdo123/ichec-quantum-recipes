@@ -53,15 +53,15 @@ title: "my_benchmark"
 program: "icquantum benchmark"  
 
 parameters:
-    num_qubits: [5, 10]
+    num_qubits: [2, 4, 6, 8, 10]
     num_circuits: 30
     num_iters: 1
     parallelization_threshold: 21
-    circuit: ["sample", "mqtbench:ae",
+    circuit: ["sample", 
+                "mqtbench:ae",
                 "mqtbench:dj", 
                 "mqtbench:ghz", 
-                "mqtbench:graphstate",
-                "mqtbench:grover-noancilla"]
+                "mqtbench:graphstate"]
 ```
 
 Listed parameters are passed as command line arguments to the `program` in the form `--key value`. Parameter value lists are expanded such that there is a program launch for each combination of values in the list. In the above example the `circuit` with label `mqtbench:ae` will run with `16` and `20` qubits. Followed by circuit `sample` with the same. The circuit labels are namespaced according to their collection, eg. [mqtbench](https://github.com/cda-tum/mqt-bench). Circuits without namespaces are built in to the `icquantum` library.
@@ -80,7 +80,17 @@ Each task directory will contain the following files:
 * `task.json`: Details of the computational task, including id, launch settings and status
 * `task_stdout.txt`, `task_stderr.txt`: Capture of the task's stdout and stderr streams
 
-You can run post-processing scripts over the sweep directory to collate and compare results of the tasks.
+You can then run a post-processing script over the sweep directory to collate and compare results of the tasks.
+
+```sh
+icquantum benchmark_postprocess --result_dir path/to/sweep_{title}_{timestamp}
+```
+
+This will create a "Simulation Time vs Number of Qubits" plot for all the circuits in the sweep that is placed inside the sweep directory.
+
+[!image](sample_plot.svg)
+
+This will soon also take in a config script to format the plot, but this is still a work in progress.
 
 # Running on HPC
 
