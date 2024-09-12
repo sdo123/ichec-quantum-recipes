@@ -88,7 +88,7 @@ icquantum benchmark_postprocess --result_dir path/to/sweep_{title}_{timestamp}
 
 This will create a "Simulation Time vs Number of Qubits" plot for all the circuits in the sweep that is placed inside the sweep directory.
 
-[!image](sample_plot.svg)
+![image](sample_plot.svg)
 
 This will soon also take in a config script to format the plot, but this is still a work in progress.
 
