@@ -15,7 +15,7 @@ The first example `run_noop` passes a quantum circuit without any operations (ga
 Statevector([1.+0.j, 0.+0.j, 0.+0.j, 0.+0.j], dims=(2, 2))
 ```
 
-which are the complex amplitudes representing the `|00>` state, i.e. `(1 0 0 0).T`.
+which are the complex amplitudes representing the $|00\rangle$ state, i.e. $\begin{pmatrix}1&0&0&0\end{pmatrix}^\intercal`.
 
 Next we run `run_hadamard` which applies a Hadamard gate to the initial state, returning the state vector:
 
@@ -23,7 +23,7 @@ Next we run `run_hadamard` which applies a Hadamard gate to the initial state, r
 Statevector([0.70710678+0.j, 0.70710678+0.j, 0.        +0.j, 0.        +0.j], dims=(2, 2))
 ```
 
-or `(1/sqrt(2) 1/sqrt(2) 0 0).T`.
+or $\begin{pmatrix}\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0 & 0\end{pmatrix}^\intercal$ corresponding to the state $|+0\rangle$.
 
 Finally we run `run_bell` which combines a Hadamard and CNot gate, giving the following state vector:
 
@@ -32,7 +32,7 @@ Finally we run `run_bell` which combines a Hadamard and CNot gate, giving the fo
 Statevector([0.70710678+0.j, 0.        +0.j, 0.        +0.j, 0.70710678+0.j], dims=(2, 2))
 ```
 
-or `(1/sqrt(2) 0 0 1/sqrt(2).T`.
+or $\begin{pmatrix}\frac{1}{\sqrt{2}} & 0& 0& \frac{1}{\sqrt{2}}\end{pmatrix}^\intercal$.
 
 
 
