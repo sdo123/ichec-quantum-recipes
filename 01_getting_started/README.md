@@ -15,7 +15,7 @@ The first example `run_noop` passes a quantum circuit without any operations (ga
 Statevector([1.+0.j, 0.+0.j, 0.+0.j, 0.+0.j], dims=(2, 2))
 ```
 
-which are the complex amplitudes representing the $|00\rangle$ state, i.e. $\begin{pmatrix}1&0&0&0\end{pmatrix}^\intercal`.
+which are the complex amplitudes representing the $|00\rangle$ state, i.e. $\begin{pmatrix}1&0&0&0\end{pmatrix}^\intercal$.
 
 Next we run `run_hadamard` which applies a Hadamard gate to the initial state, returning the state vector:
 
