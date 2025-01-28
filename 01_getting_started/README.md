@@ -1,39 +1,39 @@
 # Getting Started
 
-Here is a simple script that runs a 2-qubit bell-state preparation circuit for 100-shots.
+This example shows some basic quantum circuit simulations in Qiskit.
 
 
-If you are in the environment created previously, you can run the example:
+Assuming you have set up your environment according to the top-level Readme, you can run the example with:
 
 ```sh
 $ python3 launch.py
 ```
 
-You should see an output like:
+The first example `run_noop` passes a quantum circuit without any operations (gates) to the simulator - so we can check our understanding of the result output format. It returns a `Statevector` array as follows:
 
-```
-        ┌───┐      ░ ┌─┐   
-   q_0: ┤ H ├──■───░─┤M├───
-        └───┘┌─┴─┐ ░ └╥┘┌─┐
-   q_1: ─────┤ X ├─░──╫─┤M├
-             └───┘ ░  ║ └╥┘
-meas: 2/══════════════╩══╩═
-                      0  1 
-
-{'00': 52, '11': 48}
+``` 
+Statevector([1.+0.j, 0.+0.j, 0.+0.j, 0.+0.j], dims=(2, 2))
 ```
 
-This shows a visualisation of the circuit and the result counts. 
+which are the complex amplitudes representing the `|00>` state, i.e. `(1 0 0 0).T`.
 
-Most of the program and these outputs will be repeated in the following examples. Please next look at [Performance Profiling](/qiskit/profiling)
+Next we run `run_hadamard` which applies a Hadamard gate to the initial state, returning the state vector:
+
+``` sh
+Statevector([0.70710678+0.j, 0.70710678+0.j, 0.        +0.j, 0.        +0.j], dims=(2, 2))
+```
+
+or `(1/sqrt(2) 1/sqrt(2) 0 0).T`.
+
+Finally we run `run_bell` which combines a Hadamard and CNot gate, giving the following state vector:
 
 
-### Extra Python virtual environment information
+``` sh
+Statevector([0.70710678+0.j, 0.        +0.j, 0.        +0.j, 0.70710678+0.j], dims=(2, 2))
+```
 
-To reiterate and give a more in-depth breakdown of the virtual environment setup given previously:
+or `(1/sqrt(2) 0 0 1/sqrt(2).T`.
 
-|Command|Description|
-|:-|:-|
-|`$ python3 -m venv my_venv`|python's -m stands for module, so here we are calling the virtual environment (venv) module to create our environment under the directory `my_venv`  |
-|`$ source my_venv/bin/activate`|`source` executes the contents of the file passed to it, in this case `my_venv/bin/activate`, which activates the environment.|
-|`$ pip install -r requirements.txt --no-cache-dir`|installs all (`-r`) the packages listed in `requirements.txt` NOTE: `--no-cache-dir` isn't necessary but will reduce the size of the environment|
+
+
+

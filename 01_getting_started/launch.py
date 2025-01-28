@@ -1,55 +1,81 @@
 #!/usr/bin/python3
+import math
 
 import qiskit
 from qiskit_aer import Aer
 
 
-def print_outputs(result):
-    # print(result.results) # Prints ALL information about the experiment
-    counts = result.get_counts()
-    print(counts)
+def compare(result, solution):
 
-
-def run(num_qubits, num_shots, backend):
-
-    qc = qiskit.QuantumCircuit(num_qubits)  # Pass the number of qubits
-
-    # Setup the circuit, in this case bell-state preparation
-    # Hadamard gate on the 0th qubit
-    qc.h(0)
-    # c-not gate on the 0th qubit with the target on the 1st qubit
-    qc.cx(0, 1)
-    # measure_all() will automatically creates a barrier before measurement
-    # and assigns classical wires, in order, for results
-    qc.measure_all()
-    # Possible gates: https://docs.quantum.ibm.com/api/qiskit/circuit_library
-
-    print(qc)
     """
-                ┌───┐      ░ ┌─┐
-           q_0: ┤ H ├──■───░─┤M├───
-                └───┘┌─┴─┐ ░ └╥┘┌─┐
-           q_1: ─────┤ X ├─░──╫─┤M├
-                     └───┘ ░  ║ └╥┘
-        meas: 2/══════════════╩══╩═
-                            0  1
+    Compare the qiskit output to the known solution. In this case we are only
+    solving circuits with real amplitude solutions.
     """
+    for idx in range(len(solution)):
+        assert result[idx].imag == 0.
+        assert abs(result[idx].real - solution[idx]) < 1.e-6
 
-    # Putting circuits in a python list gives better performance,
-    # even when just running a single circuit
-    qcs = [qc]
+def run(qc, solution):
 
-    # The trigger to run the circuit(s)
-    job = backend.run(qcs, shots=num_shots)
+    """
+    Run the provided quantum circuit using the qiskit statevector
+    backend
+    """
+    
+    print("Input circuit:\n", qc)
+
+    backend = Aer.get_backend("statevector_simulator") 
+    job = backend.run(qc)
 
     result = job.result()
-    print_outputs(result)
+    print("Result:\n", result.data()['statevector'])
 
+    compare(result.data()['statevector'], solution)
+ 
 
-# __name__ == "__main__" is very idiomatic and so is good practice to use
-if __name__ == "__main__":
+def run_noop():
+
+    """
+    Run a quantum circuit simulation with no operations - this
+    just returns the initial state
+    """
+    print("Simulating no-op circuit")
     num_qubits = 2
-    num_shots = 100
-    backend = Aer.get_backend("statevector_simulator")
+    qc = qiskit.QuantumCircuit(num_qubits) 
 
-    run(num_qubits, num_shots, backend)
+    run(qc, (1., 0., 0., 0.))
+
+def run_hadamard():
+
+    """
+    Run a quantum circuit simulation with a hadamard gate on the 0th qubit
+    """
+    print("Simulating Hadamard gate")
+    num_qubits = 2
+    qc = qiskit.QuantumCircuit(num_qubits) 
+    qc.h(0)
+    
+    run(qc, (1./math.sqrt(2.0), 1.0/math.sqrt(2), 0., 0.))
+
+def run_bell():
+
+    """
+    Run a quantum circuit simulation with a hadamard and cnot gate
+    """
+    print("Simulating Bell state preparation")
+    num_qubits = 2
+    qc = qiskit.QuantumCircuit(num_qubits) 
+
+    qc.h(0)    
+    qc.cx(0, 1)
+
+    run(qc, (1.0/math.sqrt(2.0), 0.0, 0.0, 1.0/math.sqrt(2.0)))
+
+
+if __name__ == "__main__":
+    
+    run_noop()
+    print("------------------")
+    run_hadamard()
+    print("------------------")
+    run_bell()
