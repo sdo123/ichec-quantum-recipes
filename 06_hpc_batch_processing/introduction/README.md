@@ -55,7 +55,7 @@ $ parallel --dryrun echo ::: A B C
 ```
 
 ### More complex commands
-Then to allow complex commands to be processed, Parallel replaces certain strings with specific variables. The full set of these can be seen [here](https://www.gnu.org/software/parallel/man.html#examples:~:text=Use%20env_parallel.-,%7B%7D,-Input%20line) but a couple of key ones can be seen below.
+Then to allow complex commands to be processed, Parallel replaces certain strings with specific variables. The full set of these can be seen [here](https://ichec-handbook.readthedocs.io/en/25.4.1/src/hpc.html#gnu-parallel) but a couple of key ones can be seen below.
 
 |String|Replacement|
 |:---:|:---|
